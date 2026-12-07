@@ -936,7 +936,7 @@ def spin_q_function(rho, theta, phi):
     The spin Q function is normal when integrated over the surface of the
     sphere
 
-    .. math:: \frac{4 \pi}{2j + 1}\int_\phi \int_\theta
+    .. math:: \frac{2j + 1}{4 \pi}\int_\phi \int_\theta
               Q(\theta, \phi) \sin(\theta) d\theta d\phi = 1
 
     Parameters
@@ -1042,7 +1042,7 @@ def spin_wigner(rho, theta, phi):
     The spin W function is normal when integrated over the surface of the
     sphere
 
-    .. math:: \sqrt{\frac{4 \pi}{2j + 1}}\int_\phi \int_\theta
+    .. math:: \sqrt{\frac{2j + 1}{4 \pi}}\int_\phi \int_\theta
               W(\theta,\phi) \sin(\theta) d\theta d\phi = 1
 
 
