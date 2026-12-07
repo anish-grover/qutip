@@ -815,3 +815,24 @@ def test_spin_q_function_large_spin(j):
 
     assert np.isfinite(Q).all()
     np.testing.assert_allclose(Q, 1 / dimension, rtol=1e-10)
+
+
+@pytest.mark.parametrize('spin', [0.5, 1.0, 2.5, 4.0])
+def test_spin_wigner_multipoles_match_full_sum(spin, random_generator):
+    # _rho_kq only sums the m2 = m1 - q terms; check against the full sum.
+    from qutip.wigner import _rho_kq
+    d = int(2*spin + 1)
+    rho = qutip.rand_dm(d, seed=random_generator).full()
+    ms = np.arange(-spin, spin + 1)
+    for k in range(d):
+        for q in np.arange(-k, k + 1):
+            expected = sum(
+                (-1) ** (2*spin - k - m1 - m2)
+                * np.sqrt((2*k + 1) / d)
+                * qutip.clebsch(spin, k, spin, -m1, q, -m2)
+                * rho[int(spin - m1), int(spin - m2)]
+                for m1 in ms for m2 in ms
+            )
+            assert_almost_equal(
+                _rho_kq(qutip.Qobj(rho), spin, k, q), expected, decimal=12
+            )

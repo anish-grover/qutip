@@ -1026,13 +1026,16 @@ def _rho_kq(rho, j, k, q):
     v = 0j
     data = rho.full()
     for m1 in arange(-j, j+1):
-        for m2 in arange(-j, j+1):
-            v += (
-                    (-1) ** (2 * j - k - m1 - m2)
-                    * np.sqrt((2 * k + 1) / (2 * j + 1))
-                    * clebsch(j, k, j, -m1, q, -m2)
-                    * data[int(j - m1), int(j - m2)]
-            )
+        # The Clebsch-Gordan coefficient is zero unless m2 = m1 - q.
+        m2 = m1 - q
+        if abs(m2) > j:
+            continue
+        v += (
+                (-1) ** (2 * j - k - m1 - m2)
+                * np.sqrt((2 * k + 1) / (2 * j + 1))
+                * clebsch(j, k, j, -m1, q, -m2)
+                * data[int(j - m1), int(j - m2)]
+        )
     return v
 
 
